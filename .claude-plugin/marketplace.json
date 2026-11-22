@@ -1,0 +1,14 @@
+{
+  "name": "typescript-anything",
+  "owner": {
+    "name": "typescript-anything"
+  },
+  "plugins": [
+    {
+      "name": "typescript-anything",
+      "source": "./",
+      "description": "Rewrite your app's logic in TypeScript, one verified unit at a time: record real behavior, replay, diff, bench, gate, canary rollout, kill switches."
+    }
+  ],
+  "description": "typescript-anything: rewrite your app's logic in TypeScript, one verified unit at a time \u2014 record real behavior, replay, diff, bench, gate."
+}

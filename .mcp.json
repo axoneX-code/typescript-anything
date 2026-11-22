@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "typescript-anything": {
+      "command": "typescript-anything",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

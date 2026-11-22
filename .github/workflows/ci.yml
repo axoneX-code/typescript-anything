@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify (node ${{ matrix.node-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install dev dependencies
+        run: npm ci
+      - name: Build (tsc strict)
+        run: npm run build
+      - name: Tests
+        run: node --test dist/test/codec.test.js dist/test/codecs.test.js dist/test/compare.test.js dist/test/core.test.js dist/test/e2e.test.js dist/test/markers.test.js dist/test/pipeline.test.js dist/test/registry.test.js
+      - name: Doctor (self-audit)
+        run: node dist/cli.js doctor
+      - name: Module count
+        run: node dist/cli.js modules count
+      - name: Feature count
+        run: node dist/cli.js features count
+
+  proof:
+    name: end-to-end proof demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: record -> port -> replay -> diff -> gate -> report -> revert
+        run: node examples/run-demo.mjs

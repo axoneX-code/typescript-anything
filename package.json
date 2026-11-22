@@ -1,0 +1,89 @@
+{
+  "name": "typescript-anything",
+  "version": "4.0.0",
+  "description": "Proof-based JavaScript-to-TypeScript rewriter. Record runtime evidence, port with AI or by hand, replay, diff, gate, swap in — with a one-command byte-exact kill switch. 425 modules, 1,725 machine-counted features across 24 categories (codecs, adversarial fuzzing, gates, kill switches, MCP, profiling, FFI/WASM interop, AI-agent porting), zero runtime dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ta": "./dist/cli.js",
+    "tsa": "./dist/cli.js",
+    "typescript-anything": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./api": {
+      "types": "./dist/api.d.ts",
+      "default": "./dist/api.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/codec.test.js dist/test/codecs.test.js dist/test/compare.test.js dist/test/core.test.js dist/test/e2e.test.js dist/test/markers.test.js dist/test/pipeline.test.js dist/test/registry.test.js",
+    "doctor": "node dist/cli.js doctor",
+    "modules": "node dist/cli.js modules count",
+    "features": "node dist/cli.js features count",
+    "demo": "node examples/run-demo.mjs",
+    "features-doc": "node scripts/gen-features-doc.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axoneX-code/typescript-anything.git"
+  },
+  "keywords": [
+    "typescript",
+    "javascript",
+    "migration",
+    "porting",
+    "rewrite",
+    "typescript-migration",
+    "javascript-to-typescript",
+    "type-inference",
+    "record-replay",
+    "golden-master-testing",
+    "characterization-tests",
+    "differential-testing",
+    "codec",
+    "serialization",
+    "fuzzing",
+    "property-based-testing",
+    "benchmarking",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "kill-switch",
+    "mcp-server",
+    "profiling",
+    "cpu-profile",
+    "ffi",
+    "wasm",
+    "napi",
+    "observability",
+    "opentelemetry",
+    "prometheus",
+    "developer-tools",
+    "zero-dependencies"
+  ],
+  "author": "axoneX-code",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

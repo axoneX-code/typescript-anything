@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.ta/
+*.log
+.DS_Store
+coverage/
+.cache/

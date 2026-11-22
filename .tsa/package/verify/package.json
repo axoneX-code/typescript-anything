@@ -1,0 +1,57 @@
+{
+  "name": "typescript-anything",
+  "version": "2.0.0",
+  "description": "Rewrite any app's logic in TypeScript, one verified unit at a time: record real behavior, replay it against the port, diff byte-for-byte, bench with real statistics, gate through 40 rules, swap in with per-unit kill switches. Proof, not vibes.",
+  "license": "MIT",
+  "bin": {
+    "typescript-anything": "dist/main.js",
+    "tsa": "dist/main.js"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "skills",
+    "commands",
+    ".claude-plugin",
+    ".mcp.json",
+    "README.md",
+    "FEATURES.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node dist/main.js selftest",
+    "demo": "node scripts/demo.mjs",
+    "features": "node dist/main.js features --md",
+    "mcp-smoke": "node scripts/mcp-smoke.mjs"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "typescript",
+    "rewrite",
+    "port",
+    "verification",
+    "record-replay",
+    "diff",
+    "benchmark",
+    "statistics",
+    "fuzzing",
+    "mcp",
+    "agent",
+    "coding-agent",
+    "kill-switch",
+    "canary",
+    "evidence"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  }
+}
