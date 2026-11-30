@@ -112,6 +112,8 @@ The 12 new advanced categories (220 new modules) turn the proof pipeline into a 
 
 ## How it works
 
+[Follow one case through the implementation](docs/architecture.md) for the source map, artifact formats, and limits of a passing diff.
+
 ```
              ┌──────────── ORIGINAL (never modified) ─────────────┐
              │                                                     │
